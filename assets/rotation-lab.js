@@ -471,10 +471,10 @@
       for(const srcId of c.source_ids){
         const src=state.sources.get(srcId);
         if(!src)continue;
-        const link=document.createElement("a");link.href=src.url;link.rel="noopener noreferrer";
+        const link=document.createElement("a");const safeUrl=(()=>{try{const u=new URL(src.url,window.location.href);return u.protocol==="https:"?u.href:null;}catch(_){return null;}})();if(!safeUrl)continue;link.href=safeUrl;link.rel="noopener noreferrer";
         link.target="_blank";link.textContent=srcId;link.title=src.title;sources.append(link);
       }
-      card.append(tag,title,id,desc,limit,sources);root.append(card);
+      const relevance=document.createElement("p");relevance.className="tiny";relevance.textContent="Global-rotation relevance: "+(item.relevance_to_global_rotation||"not specified");card.append(tag,title,id,desc,limit,relevance,sources);root.append(card);
     }
   }
   async function loadEvidence(){
@@ -510,7 +510,7 @@
   for(const id of ["search","status-filter","domain-filter"])
     $(id).addEventListener("input",renderEvidence);
   window.addEventListener("keydown",ev=>{
-    if(["INPUT","SELECT","TEXTAREA"].includes(document.activeElement.tagName)||ev.altKey||ev.metaKey||ev.ctrlKey)return;
+    if(["INPUT","SELECT","TEXTAREA"].includes(document.activeElement?.tagName)||ev.altKey||ev.metaKey||ev.ctrlKey)return;
     if(ev.code==="Space"){ev.preventDefault();togglePlay();}
     else if(ev.key==="r"||ev.key==="R")reset();
     else if(/^[1-6]$/.test(ev.key))switchMode(order[Number(ev.key)-1]);
