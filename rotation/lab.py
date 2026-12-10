@@ -36,6 +36,7 @@ def rigid_curl(omega: float) -> tuple[float, float, float]:
 
 def rigid_divergence(omega: float) -> float:
     """Analytic divergence of the rigid field."""
+    _finite(omega)
     return 0.0
 
 
@@ -48,6 +49,7 @@ def rigid_circulation(omega: float, radius: float) -> float:
 
 def rigid_vorticity_flux(omega: float, radius: float) -> float:
     """Curl flux through the same disk; equals circulation by Stokes."""
+    _finite(omega, radius)
     if radius <= 0:
         raise ValueError("radius must be positive")
     return rigid_curl(omega)[2] * math.pi * radius**2
@@ -57,6 +59,7 @@ def rotate_about_z(vector: Sequence[float], theta: float) -> tuple[float, float,
     """A standard fixed-axis active SO(3) rotation."""
     if len(vector) != 3:
         raise ValueError("3 components required")
+    _finite(*vector, theta)
     x, y, z = vector
     c, s = math.cos(theta), math.sin(theta)
     return (c*x - s*y, s*x + c*y, z)
@@ -98,6 +101,7 @@ def phase_winding(winding: int, samples: int = 512) -> int:
 
 def real_scalar_quadratic_gradient(x: float, y: float, z: float) -> tuple[float, float, float]:
     """Gradient of phi=x^2+y^2+z^2, a smooth single-valued real scalar."""
+    _finite(x, y, z)
     return (2*x, 2*y, 2*z)
 
 
@@ -110,6 +114,7 @@ def gauge_covariant_phase_gradient(
     grad_theta: Sequence[float], potential: Sequence[float], charge: float
 ) -> tuple[float, ...]:
     """Conventional toy U(1) combination grad(theta)-q*A (one sign convention)."""
+    _finite(charge, *grad_theta, *potential)
     if len(grad_theta) != len(potential):
         raise ValueError("mismatched vector dimensions")
     return tuple(g-charge*a for g,a in zip(grad_theta,potential))
