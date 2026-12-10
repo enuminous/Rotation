@@ -16,13 +16,21 @@ from typing import Sequence
 TAU = math.tau
 
 
+def _finite(*values: float) -> None:
+    """Reject NaN and infinities before applying ordered-domain checks."""
+    if not all(math.isfinite(float(value)) for value in values):
+        raise ValueError("numeric inputs must be finite")
+
+
 def rigid_velocity(x: float, y: float, omega: float) -> tuple[float, float, float]:
     """Rigid rotation about +z, u=(-omega*y, omega*x, 0)."""
+    _finite(x, y, omega)
     return (-omega * y, omega * x, 0.0)
 
 
 def rigid_curl(omega: float) -> tuple[float, float, float]:
     """Analytic curl of rigid_velocity (not a numerical PDE result)."""
+    _finite(omega)
     return (0.0, 0.0, 2.0 * omega)
 
 
@@ -33,7 +41,7 @@ def rigid_divergence(omega: float) -> float:
 
 def rigid_circulation(omega: float, radius: float) -> float:
     """Line integral on positively oriented x-y circle; requires radius>0."""
-    if radius <= 0:
+    if not math.isfinite(radius) or radius <= 0:
         raise ValueError("radius must be positive")
     return 2.0 * math.pi * omega * radius**2
 
@@ -70,8 +78,10 @@ def phase_winding(winding: int, samples: int = 512) -> int:
     A nonzero winding profile can be extended through the origin only by
     letting the amplitude vanish at the vortex core.
     """
-    if not isinstance(winding, int):
+    if isinstance(winding, bool) or not isinstance(winding, int):
         raise TypeError("winding must be an integer")
+    if isinstance(samples, bool) or not isinstance(samples, int):
+        raise TypeError("samples must be an integer")
     if samples < 8 or samples <= 2 * abs(winding):
         raise ValueError("sampling insufficient for phase unwrapping")
     field = [cmath.exp(1j*TAU*winding*j/samples) for j in range(samples)]
@@ -110,8 +120,9 @@ def expansion_rate_squared(base: float, curvature: float, scale: float, omega: f
 
     This is NOT a derivation of an Einstein spacetime or a fit to cosmology.
     """
-    if scale <= 0:
+    if not math.isfinite(scale) or scale <= 0:
         raise ValueError("the scale factor must be strictly positive")
+    _finite(base, curvature, omega)
     return base + (omega*omega-curvature)/(scale*scale)
 
 
