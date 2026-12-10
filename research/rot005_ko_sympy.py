@@ -114,7 +114,8 @@ def calculate():
     flux=sum(sp.Abs(T0[0,i]) for i in range(1,4))
     gersh=[sp.simplify(T0[i,i]-sum(sp.Abs(T0[i,j])
            for j in range(1,4) if j!=i)) for i in range(1,4)]
-    wec_bound=sp.simplify(T0[0,0]-2*flux+gersh[0])
+    gersh_min=sp.Min(0, *gersh)
+    wec_bound=sp.simplify(T0[0,0]-2*flux+gersh_min)
     exact_bound=(400-20*sp.sqrt(101))/1616
 
     # The ME-056 curvature parameter is NOT KO k=1.
