@@ -42,7 +42,8 @@ def rigid_divergence(omega: float) -> float:
 
 def rigid_circulation(omega: float, radius: float) -> float:
     """Line integral on positively oriented x-y circle; requires radius>0."""
-    if not math.isfinite(radius) or radius <= 0:
+    _finite(omega, radius)
+    if radius <= 0:
         raise ValueError("radius must be positive")
     return 2.0 * math.pi * omega * radius**2
 
