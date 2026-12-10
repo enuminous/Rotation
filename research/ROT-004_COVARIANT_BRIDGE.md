@@ -157,7 +157,7 @@ Under the **naive, extra** identification `a=1, k=0, Omega_U²=omega²`, ME-056 
 4. **Matter:** Require Einstein equations, conservation (
 abla^a T_{ab}=0), and all remaining shear/vorticity evolution constraints.
 5. **Scalar identification:** Choose whether Ω_U means an angular speed, a vorticity *vector* (
-abla	imes v), a vorticity 2-form norm, or some genuinely new EFMW field. These are not interchangeable.
+abla\times v), a vorticity 2-form norm, or some genuinely new EFMW field. These are not interchangeable.
 6. **Causality:** Gödel is a negative-control geometry, not a template for a physically admissible expanding universe.
 
 ## 6. Zoo-style findings
