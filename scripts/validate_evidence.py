@@ -6,6 +6,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
+SOURCE_TYPES = {
+    'source_model', 'formal_source', 'research_notes',
+    'peer_reviewed_observation', 'observatory_release', 'observatory_analysis',
+    'peer_reviewed_controversial', 'formal_source', 'theoretical_model',
+    'peer_reviewed_theoretical_review', 'peer_reviewed_theoretical_source',
+    'internal_reproducible_computation',
+}
+
 
 def validate(root: Path = ROOT) -> dict[str, object]:
     registry = json.loads((root / "data" / "evidence.json").read_text(encoding="utf-8"))
@@ -21,6 +29,7 @@ def validate(root: Path = ROOT) -> dict[str, object]:
     for src in sources:
         assert src["id"] and src["url"].startswith("https://"), "malformed source"
         assert src["title"] and src["type"], "source missing description"
+        assert src["type"] in SOURCE_TYPES, "unknown source type: " + src["type"]
     for c in claims:
         assert c["status"] in vocabulary, f"unknown evidence status {c['id']}"
         assert c["claim"] and c["description"] and c["domain"], f"empty claim {c['id']}"
