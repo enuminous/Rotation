@@ -59,7 +59,7 @@ These results do **not** rule out scalar–vector couplings, nonminimal curvatur
 
 ## G. ROT-007: combined scalar + Maxwell also fails under the frozen homogeneous ansatz
 
-[ROT-007](../research/ROT-007_EINSTEIN_SCALAR_MAXWELL_AUDIT.md) tests the complete **trace** required by the Einstein–scalar–Maxwell action with `V=Lambda=0` and real `phi(t)`. Even allowing arbitrary electromagnetic `E(t),B(t)`, the Maxwell stress trace vanishes; the scalar trace is `(100/101)*phi_dot²>=0`. The fixed rotating/expanding metric needs `G^a_a=-797/(808a²)<0`. This yields a contradiction without choosing field amplitudes. A spatial real gradient, an explicitly declared potential or a richer action may alter the necessary trace equation, so **the negative result is intentionally not universal**.
+[ROT-007](../research/ROT-007_EINSTEIN_SCALAR_MAXWELL_AUDIT.md) tests the complete **trace** required by the Einstein–scalar–Maxwell action with `V=Lambda=0` and real `phi(t)`. Even allowing arbitrary electromagnetic `E(t),B(t)`, the Maxwell stress trace vanishes; the scalar trace is `(100/101)*phi_dot²>=0`. The fixed rotating/expanding metric needs `G^a_a=-797/(808a²)<0`. This yields a contradiction without choosing field amplitudes. A spatial real gradient, an explicitly declared potential or a richer action may alter the necessary trace equation, so **the negative result is intentionally not universal**. The later ROT-011 SEC certificate subsumes this and the ROT-008–ROT-010 massless scalar–Maxwell exclusions for the fixed geometry and Lambda=0 within ROT-011's stated canonical matter class; see the [ROT-011 report](../research/ROT-011_EINSTEIN_PROCA_SEC_AUDIT.md) and [scope corrigendum](../research/ROT-004_011_MANUSCRIPT_CORRIGENDUM.md).
 
 ## H. ROT-008 — linear spatial scalar also fails, but the wave and trace gates do not ban every profile
 
@@ -69,7 +69,7 @@ These results do **not** rule out scalar–vector couplings, nonminimal curvatur
 
 ## I. ROT-009 — passing the scalar wave and trace is not enough
 
-In the [ROT-009 source-first full-tensor test](../research/ROT-009_FULL_TENSOR_AUDIT.md), the frozen log-time plus linear-space scalar \(\phi=(101d/100)\ln a+dx\), \(d^2=39850/30199\), passes \(\Box\phi=0\) and the Einstein trace. But the fixed KO spacetime needs \(G_{xx}<0\), whereas the scalar gives \(T^{(\phi)}_{xx}=501d^2/800>0\) and the specified ordinary Maxwell potential adds only nonnegative squares to that component. **No source solution exists for these assumptions.** This does not ban general spatial scalars, other Maxwell field components, nonminimal actions, or new physical sources.
+In the [ROT-009 source-first full-tensor test](../research/ROT-009_FULL_TENSOR_AUDIT.md), the frozen log-time plus linear-space scalar \(\phi=(101d/100)\ln a+dx\), \(d^2=39850/30199\), passes \(\Box\phi=0\) and the Einstein trace. But the fixed KO spacetime needs \(G_{xx}<0\), whereas the scalar gives \(T^{(\phi)}_{xx}=501d^2/800>0\) and the specified ordinary Maxwell potential adds only nonnegative squares to that component. **No source solution exists for these assumptions.** This does not ban positive scalar potentials, nonminimal or higher-derivative actions, imperfect fluids, or different geometries. The massless canonical scalar plus Maxwell subset is subsumed by ROT-011 on this same fixed geometry at Lambda=0; the narrower ROT-009/010 calculations remain historical certificates, not open branches within that subset.
 
 ## J. ROT-010 — even unrestricted ordinary Maxwell cannot source this fixed scalar
 
