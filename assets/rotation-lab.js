@@ -474,7 +474,7 @@
         const link=document.createElement("a");const safeUrl=(()=>{try{const u=new URL(src.url,window.location.href);return u.protocol==="https:"?u.href:null;}catch(_){return null;}})();if(!safeUrl)continue;link.href=safeUrl;link.rel="noopener noreferrer";
         link.target="_blank";link.textContent=srcId;link.title=src.title;sources.append(link);
       }
-      const relevance=document.createElement("p");relevance.className="tiny";relevance.textContent="Global-rotation relevance: "+(item.relevance_to_global_rotation||"not specified");card.append(tag,title,id,desc,limit,relevance,sources);root.append(card);
+      const relevance=document.createElement("p");relevance.className="tiny";relevance.textContent="Global-rotation relevance: "+(c.relevance_to_global_rotation||"not specified");card.append(tag,title,id,desc,limit,relevance,sources);root.append(card);
     }
   }
   async function loadEvidence(){
