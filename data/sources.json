@@ -190,7 +190,13 @@
       "title": "Simulating rotating Newtonian universes",
       "year": "2025",
       "url": "https://link.springer.com/article/10.1140/epjs/s11734-025-01520-3",
-      "type": "theoretical_model"
+      "type": "theoretical_model",
+      "authors": [
+        "Balázs Pál",
+        "Tze Goh",
+        "Gábor Rácz",
+        "István Szapudi"
+      ]
     },
     {
       "id": "GR-COV-2022",
@@ -246,14 +252,22 @@
       "title": "More on the first-order thermodynamics of scalar-tensor and Horndeski gravity; zero-vorticity scalar congruence",
       "year": "2023",
       "url": "https://doi.org/10.1140/epjc/s10052-023-11712-7",
-      "type": "peer_reviewed_theoretical_review"
+      "type": "peer_reviewed_theoretical_review",
+      "authors": [
+        "Valerio Faraoni",
+        "Julien Houle"
+      ]
     },
     {
       "id": "KESSENCE-SOURCE-2025",
       "title": "K-Essence Sources of Kerr-Schild Spacetimes, Universe (2025)",
       "year": "2025",
       "url": "https://www.mdpi.com/2218-1997/11/3/100",
-      "type": "peer_reviewed_theoretical_source"
+      "type": "peer_reviewed_theoretical_source",
+      "authors": [
+        "Bence Juhász",
+        "László Árpád Gergely"
+      ]
     },
     {
       "id": "ROT007-REPORT",
@@ -264,10 +278,15 @@
     },
     {
       "id": "SCALAR-EM-2022",
-      "title": "Einstein–Maxwell gravity with a minimally coupled massless scalar field: field equations and stress tensor",
+      "title": "Black Hole and Wormhole Solutions in Einstein–Maxwell Scalar Theory",
       "year": "2022",
       "url": "https://www.mdpi.com/2218-1997/8/3/151",
-      "type": "peer_reviewed_theoretical_source"
+      "type": "peer_reviewed_theoretical_source",
+      "authors": [
+        "Júlio C. Fabris",
+        "Tales Augusto Oliveira Gomes",
+        "Denis Campos Rodrigues"
+      ]
     },
     {
       "id": "ROT008-REPORT",
