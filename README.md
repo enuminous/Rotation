@@ -3,14 +3,14 @@
 [EFMW research directory](https://github.com/enuminous/EFMW/blob/main/REPOSITORY_NAVIGATION.md#fundamental-physics-cosmology-and-quantum-geometry) · [Papers and research evidence](https://github.com/enuminous/papers/blob/main/README.md)
 
 
-**Monolithic Research • enuminous/Rotation • v0.1.0 • 2026-11-17**  
+**Monolithic Research • enuminous/Rotation • v0.2.0-rc.1 • 2026-12-10**  
 **Status: OPEN RESEARCH ATLAS — NOT A DETECTION OF GLOBAL COSMIC ROTATION**
 
 > **Question:** Rotation is found across mechanics, fluids, phases, spinors, electromagnetic polarization, rotating spacetimes, and astronomical objects. Which of those observations or mathematical structures, if any, imply an invariant, measurable rotation of the universe as a whole?
 
 This repository gathers **positive evidence, rigorous mathematical identities, model-specific observational constraints, counterexamples, open mathematical obligations, and EFMW conjectures** in one inspectable place. The word *universal* is the research question, **not an established empirical conclusion**.
 
-## Start here
+## v0.2.0 release-candidate review\n\nThe release candidate incorporates the SB-ROT-001 audit record, provenance corrections, source-type validation, browser hardening, and independent projected-curvature calculations. See [the remediation register](docs/SB-ROT-001_REMEDIATION.md) and [the manuscript notation corrigendum](research/ROT-004_011_MANUSCRIPT_CORRIGENDUM.md). The release remains a candidate pending a clean CI run and closure of all P0/P1 gates.\n\n## Start here
 
 1. [Evidence register](data/evidence.json) and [source bibliography](data/sources.json) — machine-readable, with honest evidence classes.
 2. [What counts as rotation?](docs/WHAT_ROTATION_MEANS.md) — five inequivalent senses of the word.
