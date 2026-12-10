@@ -207,9 +207,9 @@
     for(const c of centers)circle(c[0],c[1],r,"#62788d",2);
     const v=centers[0],spin=centers[1];
     arrow(v,[v[0]+r*Math.cos(theta),v[1]-r*Math.sin(theta)],colors.aqua,4.5,14);
-    arrow(spin,[spin[0]+r*Math.cos(theta/2),spin[1]+r*Math.sin(theta/2)],colors.gold,4.5,14);
+    arrow(spin,[spin[0]+r*Math.cos(theta/2),spin[1]-r*Math.sin(theta/2)],colors.gold,4.5,14);
     text("SO(3) VECTOR",v[0],122,colors.aqua,18,"center","700");
-    text("Spin(3) ROTOR",spin[0],122,colors.gold,18,"center","700");
+    text("Spin(3) ROTOR",spin[0],122,colors.gold,18,"center","700");\n    text("+x",spin[0]+r+10,spin[1]+4,colors.muted,12);\n    text("+y",spin[0]+8,spin[1]-r-10,colors.muted,12);
     text("θ",v[0],505,colors.light,19,"center");
     text("θ/2",spin[0],505,colors.light,19,"center");
     text("R = "+fmt(Math.cos(theta/2),4)+" − B("+fmt(Math.sin(theta/2),4)+")",W/2,H-34,"#e6d3b0",17,"center");
@@ -417,7 +417,7 @@
     const s=String(value);return /[",\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;
   }
   function exportCSV(){
-    const mode=state.mode,q=p[mode],rows=[["model","x_or_a_or_theta","y_or_phase","value_1","value_2","interpretation"]];
+    const mode=state.mode,q=p[mode],rows=[["model","x_or_a_or_theta","y_or_phase","value_1","value_2","interpretation","core_scale","radial_amplitude"]];
     if(mode==="cosmic"){
       const altOmega=Math.sqrt(q.omega*q.omega+1),altK=q.k+1;
       for(let i=0;i<=150;i++){
@@ -439,7 +439,7 @@
         const x=i/10,y=j/10;rows.push(["real_scalar",x,y,q.alpha*x*x+q.beta*y*y+q.offset,0,"phi(x,y); curl grad phi = 0"]);}
     }else{
       for(let i=0;i<=180;i++){const a=TWO_PI*i/180,phase=q.winding*a+q.phaseRate*state.t;
-        rows.push(["complex_scalar",a,phase,Math.cos(phase),Math.sin(phase),"phase along nonzero loop; not cosmic observation"]);}
+        rows.push(["complex_scalar",a,phase,Math.cos(phase),Math.sin(phase),"phase along nonzero loop; not cosmic observation",q.core,Math.tanh(1/q.core)]);}
     }
     const csv=rows.map(row=>row.map(csvValue).join(",")).join("\r\n")+"\r\n";
     const blob=new Blob([csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");
