@@ -19,6 +19,7 @@ test:
 
 evidence:
 	$(PYTHON) scripts/validate_evidence.py
+	$(PYTHON) scripts/check_text_hygiene.py
 
 lab:
 	$(PYTHON) -m rotation.lab
