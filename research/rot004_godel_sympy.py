@@ -112,9 +112,7 @@ def evaluate() -> dict[str, object]:
     Lambda=-m*m/2
     source=rho_kappa*(u_down*u_down.T)
     einstein_residual=(Einstein+Lambda*metric-source).applyfunc(sp.simplify)
-    projected_curvature=sp.simplify(scalar+2*(u_up.T*Ric*u_up)[0]
-                                    -sp.Rational(2,3)*expansion**2
-                                    -2*omega_sq)
+    projected_curvature=projected_rest_scalar(metric,inv,gamma,coords,u_up,u_down,D)
     gr_rhs=sp.simplify(2*(rho_kappa+Lambda-sp.Rational(1,3)*expansion**2
                         -omega_sq))  # shear=0
     checked={
