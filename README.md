@@ -114,7 +114,7 @@ ROT-009 ruled out one electromagnetic potential pattern. ROT-010 **removes that 
 
 Moving beyond ordinary Maxwell, ROT-011 tests canonical *massive* real Proca fields with positive kinetic signs and nonnegative squared mass, optionally combined with massless canonical real scalars and Maxwell fields, all with \(\Lambda=0\). The frozen KO metric has an **exact SEC-violating** timelike observer: \(v^{\hat a}=(1,0,1/10,0)\), \(v^2=-99/100\), and \(a^2R_{\hat a\hat b}v^{\hat a}v^{\hat b}=(703-80\sqrt{101})/80800<0\). The canonical source sectors have **nonnegative** trace-reversed stress for every timelike observer, including arbitrary local Proca and Maxwell component choices. **The entire named source class FAILS as a sole source of this exact geometry.**
 
-The earlier WEC-positive effective source is not contradicted: WEC does not imply SEC. Positive scalar potentials, a nonzero cosmological constant, nonminimal/higher-derivative interactions, additional fluids or different spacetimes remain **UNRESOLVED**. No general Proca no-go or measured universal cosmic rotation is claimed.
+The earlier WEC-positive effective source is not contradicted: WEC does not imply SEC. ROT-011 subsumes the narrower ROT-007–ROT-010 massless canonical scalar–Maxwell source exclusions on this same fixed geometry at Lambda=0; those earlier gates remain historical, progressively more general certificates. Positive scalar potentials, a nonzero cosmological constant, nonminimal/higher-derivative interactions, imperfect fluids or different spacetimes remain **UNRESOLVED**. No general Proca no-go or measured universal cosmic rotation is claimed.
 
 ## Critical separation of claims
 
