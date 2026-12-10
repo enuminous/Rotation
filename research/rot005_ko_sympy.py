@@ -112,8 +112,7 @@ def calculate():
     omg2=norm2(vortex)
     rho=sp.simplify(G[0,0])
     p=sp.simplify(((gi+u*u.T)*G).trace()/3)
-    rest=sp.simplify(curv+2*ric[0,0]
-                    -sp.Rational(2,3)*theta**2+2*sig2-2*omg2)
+    rest=projected_rest_scalar(g,gi,Gamma,X,u,ud,D)
     H=sp.simplify(theta/3)
     gauss=sp.simplify(3*H**2-(rho+sig2-omg2-rest/2))
     Aup=(gi*accel).applyfunc(sp.simplify)
