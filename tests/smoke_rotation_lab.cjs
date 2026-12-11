@@ -15,7 +15,17 @@ const required=["lab-canvas","control-list","model-equation","model-description"
 for(const id of required)assert(html.includes('id="'+id+'"'),"Missing DOM id: "+id);
 assert(html.includes('src="./assets/rotation-lab.js"'),"Script is not loaded");
 assert(html.includes('href="./assets/rotation-lab.css"'),"CSS is not loaded");
+assert(!/href="docs\/[^"]+\.md"/.test(html),"Browser lab contains a relative Markdown link that will not render as documentation");
 const modes=["vector","complex","real","clifford","fluid","cosmic"];
+function csvFieldCount(line){
+  let count=1,quoted=false;
+  for(let i=0;i<line.length;i++){
+    if(line[i]==='"'&&quoted&&line[i+1]==='"'){i++;continue;}
+    if(line[i]==='"'){quoted=!quoted;continue;}
+    if(line[i]===","&&!quoted)count++;
+  }
+  return count;
+}
 for(const mode of modes)assert(html.includes('data-mode="'+mode+'"'),"Missing mode control: "+mode);
 class El{
   constructor(tag="div"){this.tagName=tag.toUpperCase();this.children=[];this.listeners={};
@@ -48,7 +58,7 @@ const document={
 const location={href:"http://localhost:8000/index.html"};
 const history={replaceState(_a,_b,url){location.href=String(url)}};
 class MockURL extends URL{
-  static createObjectURL(blob){MockURL.created=(MockURL.created||0)+1;MockURL.lastBlob=blob;return "blob:rotation-test"}
+  static createObjectURL(blob){MockURL.created=(MockURL.created||0)+1;MockURL.lastBlob=blob;(MockURL.blobs??=[]).push(blob);return "blob:rotation-test"}
   static revokeObjectURL(_url){}
 }
 let pendingAnimation=null;
@@ -91,6 +101,13 @@ assert(pendingAnimation,"Animation not scheduled");
 (async()=>{
   await Promise.resolve();await Promise.resolve();await new Promise(setImmediate);
   assert.equal(elements.get("evidence-cards").children.length,evidence.evidence.length,"Evidence cards did not load");
+  const exports=await Promise.all(MockURL.blobs.map(blob=>blob.text()));
+  assert.equal(exports.length,6,"Expected one CSV export for each mode");
+  for(const csv of exports){
+    const rows=csv.trim().split(/\r?\n/);
+    assert.equal(csvFieldCount(rows[0]),8,"CSV header field count mismatch");
+    assert.equal(csvFieldCount(rows[1]),8,"CSV data row field count mismatch");
+  }
   const unsafeLinks=elements.get("evidence-cards").children.flatMap(card=>card.children[6].children)
     .filter(link=>link.textContent===unsafeSourceId);
   assert.equal(unsafeLinks.length,0,"Non-HTTPS source URL was rendered as a link");
