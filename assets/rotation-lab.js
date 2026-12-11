@@ -210,7 +210,8 @@
     arrow(spin,[spin[0]+r*Math.cos(theta/2),spin[1]-r*Math.sin(theta/2)],colors.gold,4.5,14);
     text("SO(3) VECTOR",v[0],122,colors.aqua,18,"center","700");
     text("Spin(3) ROTOR",spin[0],122,colors.gold,18,"center","700");
-    text("+x",spin[0]+r+10,spin[1]+4,colors.muted,12);\n    text("+y",spin[0]+8,spin[1]-r-10,colors.muted,12);
+    text("+x",spin[0]+r+10,spin[1]+4,colors.muted,12);
+    text("+y",spin[0]+8,spin[1]-r-10,colors.muted,12);
     text("θ",v[0],505,colors.light,19,"center");
     text("θ/2",spin[0],505,colors.light,19,"center");
     text("R = "+fmt(Math.cos(theta/2),4)+" − B("+fmt(Math.sin(theta/2),4)+")",W/2,H-34,"#e6d3b0",17,"center");
