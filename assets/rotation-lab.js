@@ -443,7 +443,7 @@
       for(let i=0;i<=180;i++){const a=TWO_PI*i/180,phase=q.winding*a+q.phaseRate*state.t;
         rows.push(["complex_scalar",a,phase,Math.cos(phase),Math.sin(phase),"phase along nonzero loop; not cosmic observation",q.core,Math.tanh(1/q.core)]);}
     }
-    const csv=rows.map(row=>row.map(csvValue).join(",")).join("\r\n")+"\r\n";
+    const csv=rows.map(row=>{const complete=[...row];while(complete.length<8)complete.push("");return complete.map(csvValue).join(",")}).join("\r\n")+"\r\n";
     const blob=new Blob([csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");
     a.href=url;a.download="rotation-lab-"+mode+"-toy.csv";document.body.append(a);a.click();a.remove();
     setTimeout(()=>URL.revokeObjectURL(url),1000);
