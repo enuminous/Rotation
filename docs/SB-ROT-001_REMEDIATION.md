@@ -125,21 +125,21 @@ The status table in §5 records the findings as raised by SB-ROT-001; it is not 
 
 | Audit ID | RC implementation | Current disposition |
 |---|---|---|
-| ROT-MATH-01 | ROT-004 and ROT-005 now contract the projected 4D Riemann tensor directly; mutation-sensitivity checks perturb expansion, shear and vorticity independently. | Implemented; full symbolic CI pending. |
-| ROT-WEB-01 | Null-safe active-element handling, HTTPS-only source links, and negative smoke tests for null focus and unsafe protocols. | Implemented; browser smoke CI pending. |
+| ROT-MATH-01 | ROT-004 and ROT-005 now contract the projected 4D Riemann tensor directly; mutation-sensitivity checks perturb expansion, shear and vorticity independently. | Implemented; full symbolic CI PASS (run 48835835552). |
+| ROT-WEB-01 | Null-safe active-element handling, HTTPS-only source links, and negative smoke tests for null focus and unsafe protocols. | Implemented; browser smoke CI PASS (run 48835835552). |
 | ROT-WEB-02 | Browser-lab documentation links use stable GitHub blob URLs; smoke test rejects relative Markdown links. | Implemented in source; live Pages deployment not independently inspected. |
 | ROT-DATA-01 | Internal ROT reports use internal_reproducible_computation; source/review policy distinguishes author computation from independent audit work. | Implemented. |
 | ROT-PHYS-01 | No covariant matter action or Einstein-equation derivation for ME-056 has been added. | Unresolved research obligation. |
-| ROT-CODE-01 | Finite-number and strict Boolean/integer guards plus regression tests. | Implemented; unit CI pending. |
-| ROT-DOC-01 | ROT-004 notation/control-byte repair and Markdown byte-hygiene validation. | Implemented; hygiene CI pending. |
-| ROT-REPRO-01 | Makefile verify target covers unit tests, evidence/hygiene checks, browser tests and ROT-004–ROT-011 scripts. | Implemented; full CI pending. |
-| ROT-DATA-02 | Evidence validation enforces the declared source-type vocabulary. | Implemented; validation CI pending. |
+| ROT-CODE-01 | Finite-number and strict Boolean/integer guards plus regression tests. | Implemented; unit CI PASS (run 48835835552). |
+| ROT-DOC-01 | ROT-004 notation/control-byte repair and Markdown byte-hygiene validation. | Implemented; Markdown byte-hygiene CI PASS (run 48835835552). |
+| ROT-REPRO-01 | Makefile verify target covers unit tests, evidence/hygiene checks, browser tests and ROT-004–ROT-011 scripts. | Implemented; full verification CI PASS (run 48835835552). |
+| ROT-DATA-02 | Evidence validation enforces the declared source-type vocabulary. | Implemented; validation CI PASS (run 48835835552). |
 | ROT-MATH-02 | ROT-011 supersession boundary propagated into README and manuscript corrigendum. | Implemented in the RC text. |
-| ROT-MATH-03 | Gershgorin bound uses the minimum across all spatial rows and zero. | Implemented; ROT-005 CI pending. |
-| ROT-WEB-03 | Evidence relevance is displayed; rotor axis labels are corrected; CSV exports use a consistent eight-column schema across all modes. | Implemented; expanded smoke test pending. |
+| ROT-MATH-03 | Gershgorin bound uses the minimum across all spatial rows and zero. | Implemented; ROT-005 CI PASS (run 48835835552). |
+| ROT-WEB-03 | Evidence relevance is displayed; rotor axis labels are corrected; CSV exports use a consistent eight-column schema across all modes. | Implemented; expanded browser/CSV smoke CI PASS (run 48835835552). |
 | ROT-BIB-01 | Author metadata was added for the identified incomplete source records. | Partial; remaining publisher/Crossref checks require manual review. |
 | ROT-LEGAL-01 | MIT code license and CC BY 4.0 documentation notice are separated. | Implemented. |
 | ROT-LEAN-01 | No independent external Lean-kernel replay has been performed. | Unresolved; not represented as passed. |
 | ROT-OBS-01 | No held-out observational replication or independent likelihood analysis has been performed. | Unresolved; not represented as passed. |
 
-The RC CI run is the reproducibility evidence for the code changes, not a substitute for a real-browser accessibility/security review or the auditor's independent re-review. No final release, version tag, DOI, peer-review claim, or observational claim is authorized by this section.
+The CI run 48835835552 passed on code commit 78ae451f9c12282bdad969572d5c336e56839849 (Python 3.10/3.12, evidence and Markdown hygiene, unit tests, JavaScript syntax, browser smoke tests, Gödel control, and ROT-005–ROT-011 symbolic scripts). This is reproducibility evidence for the tested code, not a substitute for a real-browser accessibility/security review or the auditor's independent re-review. The current documentation-only updates do not alter those tested scripts. No final release, version tag, DOI, peer-review claim, or observational claim is authorized by this section.
