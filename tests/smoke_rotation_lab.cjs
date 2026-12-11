@@ -15,7 +15,17 @@ const required=["lab-canvas","control-list","model-equation","model-description"
 for(const id of required)assert(html.includes('id="'+id+'"'),"Missing DOM id: "+id);
 assert(html.includes('src="./assets/rotation-lab.js"'),"Script is not loaded");
 assert(html.includes('href="./assets/rotation-lab.css"'),"CSS is not loaded");
+assert(!/href="docs\/[^"]+\.md"/.test(html),"Browser lab contains a relative Markdown link that will not render as documentation");
 const modes=["vector","complex","real","clifford","fluid","cosmic"];
+function csvFieldCount(line){
+  let count=1,quoted=false;
+  for(let i=0;i<line.length;i++){
+    if(line[i]==='"'&&quoted&&line[i+1]==='"'){i++;continue;}
+    if(line[i]==='"'){quoted=!quoted;continue;}
+    if(line[i]===","&&!quoted)count++;
+  }
+  return count;
+}
 for(const mode of modes)assert(html.includes('data-mode="'+mode+'"'),"Missing mode control: "+mode);
 class El{
   constructor(tag="div"){this.tagName=tag.toUpperCase();this.children=[];this.listeners={};
@@ -48,7 +58,7 @@ const document={
 const location={href:"http://localhost:8000/index.html"};
 const history={replaceState(_a,_b,url){location.href=String(url)}};
 class MockURL extends URL{
-  static createObjectURL(_blob){MockURL.created=(MockURL.created||0)+1;return "blob:rotation-test"}
+  static createObjectURL(blob){MockURL.created=(MockURL.created||0)+1;MockURL.lastBlob=blob;(MockURL.blobs??=[]).push(blob);return "blob:rotation-test"}
   static revokeObjectURL(_url){}
 }
 let pendingAnimation=null;
@@ -56,6 +66,10 @@ const window={location,history,matchMedia:()=>({matches:true}),
  addEventListener:(event,fn)=>{window.listeners[event]=fn},listeners:{}};
 const sources=JSON.parse(fs.readFileSync(path.join(root,"data/sources.json"),"utf8"));
 const evidence=JSON.parse(fs.readFileSync(path.join(root,"data/evidence.json"),"utf8"));
+const unsafeSourceId=evidence.evidence.flatMap(item=>item.source_ids)[0];
+const unsafeSource=sources.sources.find(item=>item.id===unsafeSourceId);
+assert(unsafeSource,"No source available for protocol-negative test");
+unsafeSource.url="javascript:alert(1)";
 const fetch=(url)=>Promise.resolve({ok:true,json:async()=>url.includes("evidence.json")?evidence:sources});
 const consoleStub={log(){},warn(){},error(...args){throw new Error("JS console.error: "+args.join(" "))}};
 const scriptContext={window,document,history,URL:MockURL,Blob,fetch,
@@ -87,11 +101,34 @@ assert(pendingAnimation,"Animation not scheduled");
 (async()=>{
   await Promise.resolve();await Promise.resolve();await new Promise(setImmediate);
   assert.equal(elements.get("evidence-cards").children.length,evidence.evidence.length,"Evidence cards did not load");
+  const exports=await Promise.all(MockURL.blobs.map(blob=>blob.text()));
+  assert.equal(exports.length,6,"Expected one CSV export for each mode");
+  for(const csv of exports){
+    const rows=csv.trim().split(/\r?\n/);
+    assert.equal(csvFieldCount(rows[0]),8,"CSV header field count mismatch");
+    assert.equal(csvFieldCount(rows[1]),8,"CSV data row field count mismatch");
+  }
+  const unsafeLinks=elements.get("evidence-cards").children.flatMap(card=>card.children[6].children)
+    .filter(link=>link.textContent===unsafeSourceId);
+  assert.equal(unsafeLinks.length,0,"Non-HTTPS source URL was rendered as a link");
+  document.activeElement=null;
+  window.listeners.keydown({key:"1",code:"Digit1",altKey:false,metaKey:false,ctrlKey:false,preventDefault(){}});
+  assert.equal(elements.get("mode-heading").textContent,"Vector rotation","Null activeElement should not crash keyboard handling");
+  document.activeElement=new El("input");
+  window.listeners.keydown({key:"2",code:"Digit2",altKey:false,metaKey:false,ctrlKey:false,preventDefault(){}});
+  assert.equal(elements.get("mode-heading").textContent,"Vector rotation","Typing in an input should not switch modes");
+  document.activeElement={tagName:"BODY"};
+  buttons[1].fire("click");
+  elements.get("export-csv").fire("click");
+  const csv=await MockURL.lastBlob.text();
+  const csvRows=csv.trim().split(/\r?\n/);
+  assert(csvRows[0].includes("core_scale")&&csvRows[0].includes("radial_amplitude"),"CSV omits declared scalar-core fields");
+  assert.equal(csvRows[1].split(",").length,8,"Complex-scalar CSV data row has wrong field count");
   elements.get("status-filter").value="OPEN";
   elements.get("status-filter").fire("input");
   assert(elements.get("evidence-cards").children.length<evidence.evidence.length);
   elements.get("status-filter").value="";
   elements.get("status-filter").fire("input");
   assert.equal(elements.get("evidence-cards").children.length,evidence.evidence.length);
-  console.log("PASS: six modes, sliders, metrics, resets, step, CSV, source-linked evidence cards and filters");
+  console.log("PASS: six modes, controls, null-focus handling, HTTPS-only sources, CSV schema, evidence cards and filters");
 })().catch(e=>{console.error(e);process.exitCode=1});

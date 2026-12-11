@@ -5,8 +5,8 @@ type: software
 authors:
   - family-names: Wright
     given-names: Matthew Chenoweth
-date-released: 2026-11-17
-version: 0.1.0
+date-released: 2026-12-10
+version: 0.2.0-rc.1
 repository-code: https://github.com/enuminous/Rotation
 license: MIT
 keywords:

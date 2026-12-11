@@ -26,6 +26,35 @@ def zero_matrix(M: sp.MatrixBase) -> bool:
     return all(sp.simplify(v) == 0 for v in M)
 
 
+
+def projected_rest_scalar(metric, inverse, gamma, coords, u_up, u_down, velocity_gradient):
+    """Independent projected-curvature contraction from the 4D Riemann tensor."""
+    n = len(coords)
+    h_up = (inverse + u_up*u_up.T).applyfunc(sp.simplify)
+    projector = sp.eye(n) + u_down*u_up.T
+    B = (projector*velocity_gradient*projector.T).applyfunc(sp.simplify)
+    Bmixed = (inverse*B).applyfunc(sp.simplify)
+    btrace = sp.simplify(sp.trace(Bmixed))
+    b_square_trace = sp.simplify(sp.trace(Bmixed*Bmixed))
+    projected_riemann = 0
+    for a in range(n):
+        for b in range(n):
+            for c in range(n):
+                for d in range(n):
+                    r_lower = 0
+                    for e in range(n):
+                        r_up = (
+                            sp.diff(gamma[e][d][b], coords[c])
+                            - sp.diff(gamma[e][c][b], coords[d])
+                            + sum(gamma[e][c][q]*gamma[q][d][b]
+                                  - gamma[e][d][q]*gamma[q][c][b]
+                                  for q in range(n))
+                        )
+                        r_lower += metric[a,e]*r_up
+                    projected_riemann += h_up[a,c]*h_up[b,d]*r_lower
+    return sp.simplify(projected_riemann - btrace**2 + b_square_trace)
+
+
 def evaluate() -> dict[str, object]:
     t, x, y, z = sp.symbols("t x y z", real=True)
     m = sp.symbols("m", positive=True, real=True)
@@ -83,11 +112,19 @@ def evaluate() -> dict[str, object]:
     Lambda=-m*m/2
     source=rho_kappa*(u_down*u_down.T)
     einstein_residual=(Einstein+Lambda*metric-source).applyfunc(sp.simplify)
-    projected_curvature=sp.simplify(scalar+2*(u_up.T*Ric*u_up)[0]
-                                    -sp.Rational(2,3)*expansion**2
-                                    -2*omega_sq)
+    projected_curvature=projected_rest_scalar(metric,inv,gamma,coords,u_up,u_down,D)
+    shear_sq=sp.S.Zero
     gr_rhs=sp.simplify(2*(rho_kappa+Lambda-sp.Rational(1,3)*expansion**2
-                        -omega_sq))  # shear=0
+                        +shear_sq-omega_sq))
+    eps=sp.Rational(1,7)
+    mutation_checks={
+        "expansion":sp.simplify(projected_curvature-2*(rho_kappa+Lambda
+            -(expansion+eps)**2/3+shear_sq-omega_sq))!=0,
+        "shear":sp.simplify(projected_curvature-2*(rho_kappa+Lambda
+            -expansion**2/3+shear_sq+eps-omega_sq))!=0,
+        "vorticity":sp.simplify(projected_curvature-2*(rho_kappa+Lambda
+            -expansion**2/3+shear_sq-(omega_sq+eps)))!=0
+    }
     checked={
         "signature_det_negative": sp.simplify(metric.det()) == -E**2/2,
         "dust_unit_timelike": sp.simplify((u_up.T*metric*u_up)[0])==-1,
@@ -97,7 +134,8 @@ def evaluate() -> dict[str, object]:
         "acceleration_zero":zero_matrix(acceleration),
         "rotation_nonzero_and_normalized":sp.simplify(omega_sq-m*m/2)==0,
         "projected_curvature_zero":projected_curvature==0,
-        "gauss_scalar_identity":sp.simplify(projected_curvature-gr_rhs)==0
+        "gauss_scalar_identity":sp.simplify(projected_curvature-gr_rhs)==0,
+        "gauss_mutation_sensitivity":all(mutation_checks.values())
     }
     if not all(checked.values()):
         raise AssertionError("Symbolic Gödel check failed: "+repr(checked))

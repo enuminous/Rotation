@@ -154,10 +154,8 @@ Under the **naive, extra** identification `a=1, k=0, Omega_U²=omega²`, ME-056 
 1. **Metric first:** Identify (g_{ab}), matter (T_{ab}), normalized (u^a), physical (omega_{ab}), shear and acceleration.
 2. **Units:** (H), physical vorticity and ordinary angular speed have inverse-time units. If `a` is a dimensionless scale factor, the dimensions of `Omega_U²/a²` can be correct when Ω has inverse-time units. Then the curvature parameter `k` needs corresponding units under the chosen normalization. If `a` carries length units, the interpretation changes. No canonical physical normalization is presently supplied.
 3. **Geometry:** In rotating flow do **not** identify the projected rest curvature (mathcal R) with a global slice curvature without a proof.
-4. **Matter:** Require Einstein equations, conservation (
-abla^a T_{ab}=0), and all remaining shear/vorticity evolution constraints.
-5. **Scalar identification:** Choose whether Ω_U means an angular speed, a vorticity *vector* (
-abla	imes v), a vorticity 2-form norm, or some genuinely new EFMW field. These are not interchangeable.
+4. **Matter:** Require Einstein equations, conservation (\nabla^a T_{ab}=0), and all remaining shear/vorticity evolution constraints.
+5. **Scalar identification:** Choose whether Ω_U means an angular speed, a vorticity *vector* (\nabla \times v), a vorticity 2-form norm, or some genuinely new EFMW field. These are not interchangeable.
 6. **Causality:** Gödel is a negative-control geometry, not a template for a physically admissible expanding universe.
 
 ## 6. Zoo-style findings

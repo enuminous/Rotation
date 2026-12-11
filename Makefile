@@ -1,15 +1,37 @@
 SHELL := /bin/sh
 
-.PHONY: test evidence lab serve
+PYTHON ?= python
+NODE ?= node
+SYMPY_SCRIPTS := \
+ research/rot004_godel_sympy.py \
+ research/rot005_ko_sympy.py \
+ research/rot006_scalar_source_test.py \
+ research/rot007_einstein_scalar_maxwell.py \
+ research/rot008_recursive_search.py \
+ research/rot009_source_first_full_tensor.py \
+ research/rot010_rainich_screen.py \
+ research/rot011_einstein_proca_sec.py
+
+.PHONY: test evidence lab js gr verify serve
 
 test:
-	python -m unittest discover -s tests -v
+	$(PYTHON) -m unittest discover -s tests -v
 
 evidence:
-	python scripts/validate_evidence.py
+	$(PYTHON) scripts/validate_evidence.py
+	$(PYTHON) scripts/check_text_hygiene.py
 
 lab:
-	python -m rotation.lab
+	$(PYTHON) -m rotation.lab
+
+js:
+	$(NODE) --check assets/rotation-lab.js
+	$(NODE) tests/smoke_rotation_lab.cjs
+
+gr:
+	@set -e; for script in $(SYMPY_SCRIPTS); do $(PYTHON) $$script >/dev/null; done
+
+verify: test evidence js gr
 
 serve:
-	python -m http.server 8000
+	$(PYTHON) -m http.server 8000

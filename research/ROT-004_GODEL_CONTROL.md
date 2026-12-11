@@ -9,7 +9,7 @@ evidence that the observed universe globally rotates.
 `research/rot004_godel_sympy.py` independently constructs a four-dimensional
 metric and calculates all 64 Levi-Civita Christoffel coefficients, the
 Ricci tensor, scalar curvature and Einstein tensor. It checks the **matrix
-identity** (G_{ab}+Lambda g_{ab}=kappaho u_a u_b), rather than trusting
+identity** (G_{ab}+Lambda g_{ab}=kappa\rho u_a u_b), rather than trusting
 a literature claim or a manually typed Ricci tensor.
 
 Using coordinates ((t,x,y,z)), (m>0), signature ((-+++)):
@@ -25,7 +25,7 @@ For this congruence, the computer algebra derives:
 - normalized timelike dust flow (u_a u^a=-1);
 - expansion (Theta=0);
 - shear and four-acceleration zero;
-- nonzero (omega^2=	frac12omega_{ab}omega^{ab}=m^2/2);
+- nonzero (omega^2=\tfrac12omega_{ab}omega^{ab}=m^2/2);
 - projected-rest-space scalar (mathcal R=0) under the 1+3 definition;
 - exact Einstein dust equation with negative cosmological constant.
 

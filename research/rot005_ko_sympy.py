@@ -31,6 +31,40 @@ def zero(m):
     return all(sp.simplify(z) == 0 for z in m)
 
 
+
+def projected_rest_scalar(metric, inverse, gamma, coords, u_up, u_down, velocity_gradient):
+    """Compute projected-connection curvature from the 4D Riemann tensor.
+
+    Convention: R^a_{bcd}=d_c Gamma^a_{db}-d_d Gamma^a_{cb}
+                +Gamma^a_{ce}Gamma^e_{db}-Gamma^a_{de}Gamma^e_{cb}.
+    This calculation is independent of the 1+3 Gauss scalar constraint.
+    """
+    n = len(coords)
+    h_up = (inverse + u_up*u_up.T).applyfunc(sp.simplify)
+    projector = sp.eye(n) + u_down*u_up.T
+    B = (projector*velocity_gradient*projector.T).applyfunc(sp.simplify)
+    Bmixed = (inverse*B).applyfunc(sp.simplify)
+    btrace = sp.simplify(sp.trace(Bmixed))
+    b_square_trace = sp.simplify(sp.trace(Bmixed*Bmixed))
+    projected_riemann = 0
+    for a in range(n):
+        for b in range(n):
+            for c in range(n):
+                for d in range(n):
+                    r_lower = 0
+                    for e in range(n):
+                        r_up = (
+                            sp.diff(gamma[e][d][b], coords[c])
+                            - sp.diff(gamma[e][c][b], coords[d])
+                            + sum(gamma[e][c][q]*gamma[q][d][b]
+                                  - gamma[e][d][q]*gamma[q][c][b]
+                                  for q in range(n))
+                        )
+                        r_lower += metric[a,e]*r_up
+                    projected_riemann += h_up[a,c]*h_up[b,d]*r_lower
+    return sp.simplify(projected_riemann - btrace**2 + b_square_trace)
+
+
 def calculate():
     t,x,y,z = sp.symbols("t x y z",real=True)
     X=(t,x,y,z)
@@ -78,10 +112,15 @@ def calculate():
     omg2=norm2(vortex)
     rho=sp.simplify(G[0,0])
     p=sp.simplify(((gi+u*u.T)*G).trace()/3)
-    rest=sp.simplify(curv+2*ric[0,0]
-                    -sp.Rational(2,3)*theta**2+2*sig2-2*omg2)
+    rest=projected_rest_scalar(g,gi,Gamma,X,u,ud,D)
     H=sp.simplify(theta/3)
     gauss=sp.simplify(3*H**2-(rho+sig2-omg2-rest/2))
+    eps=sp.Rational(1,7)
+    mutation_checks={
+        "expansion":sp.simplify((theta+eps)**2/3-(rho+sig2-omg2-rest/2))!=0,
+        "shear":sp.simplify(theta**2/3-(rho+sig2+eps-omg2-rest/2))!=0,
+        "vorticity":sp.simplify(theta**2/3-(rho+sig2-(omg2+eps)-rest/2))!=0
+    }
     Aup=(gi*accel).applyfunc(sp.simplify)
     divA=sp.simplify(sum(
         sp.diff(Aup[i],X[i])
@@ -114,7 +153,8 @@ def calculate():
     flux=sum(sp.Abs(T0[0,i]) for i in range(1,4))
     gersh=[sp.simplify(T0[i,i]-sum(sp.Abs(T0[i,j])
            for j in range(1,4) if j!=i)) for i in range(1,4)]
-    wec_bound=sp.simplify(T0[0,0]-2*flux+gersh[0])
+    gersh_min=sp.Min(0, *gersh)
+    wec_bound=sp.simplify(T0[0,0]-2*flux+gersh_min)
     exact_bound=(400-20*sp.sqrt(101))/1616
 
     # The ME-056 curvature parameter is NOT KO k=1.
@@ -135,6 +175,7 @@ def calculate():
         "vorticity":sp.simplify(omg2-1/(1616*a*a))==0,
         "accelerated":not zero(accel),
         "gauss_constraint":gauss==0,
+        "gauss_mutation_sensitivity":all(mutation_checks.values()),
         "raychaudhuri":ray==0,
         "stress_conservation":all(z==0 for z in divG),
         "orthonormal_stress":zero(source_scaled-T0),
