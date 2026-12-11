@@ -67,7 +67,7 @@ const window={location,history,matchMedia:()=>({matches:true}),
 const sources=JSON.parse(fs.readFileSync(path.join(root,"data/sources.json"),"utf8"));
 const evidence=JSON.parse(fs.readFileSync(path.join(root,"data/evidence.json"),"utf8"));
 const unsafeSourceId=evidence.evidence.flatMap(item=>item.source_ids)[0];
-const unsafeSource=sources.find(item=>item.id===unsafeSourceId);
+const unsafeSource=sources.sources.find(item=>item.id===unsafeSourceId);
 assert(unsafeSource,"No source available for protocol-negative test");
 unsafeSource.url="javascript:alert(1)";
 const fetch=(url)=>Promise.resolve({ok:true,json:async()=>url.includes("evidence.json")?evidence:sources});
