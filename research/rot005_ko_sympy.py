@@ -115,6 +115,12 @@ def calculate():
     rest=projected_rest_scalar(g,gi,Gamma,X,u,ud,D)
     H=sp.simplify(theta/3)
     gauss=sp.simplify(3*H**2-(rho+sig2-omg2-rest/2))
+    eps=sp.Rational(1,7)
+    mutation_checks={
+        "expansion":sp.simplify((theta+eps)**2/3-(rho+sig2-omg2-rest/2))!=0,
+        "shear":sp.simplify(theta**2/3-(rho+sig2+eps-omg2-rest/2))!=0,
+        "vorticity":sp.simplify(theta**2/3-(rho+sig2-(omg2+eps)-rest/2))!=0
+    }
     Aup=(gi*accel).applyfunc(sp.simplify)
     divA=sp.simplify(sum(
         sp.diff(Aup[i],X[i])
@@ -169,6 +175,7 @@ def calculate():
         "vorticity":sp.simplify(omg2-1/(1616*a*a))==0,
         "accelerated":not zero(accel),
         "gauss_constraint":gauss==0,
+        "gauss_mutation_sensitivity":all(mutation_checks.values()),
         "raychaudhuri":ray==0,
         "stress_conservation":all(z==0 for z in divG),
         "orthonormal_stress":zero(source_scaled-T0),
