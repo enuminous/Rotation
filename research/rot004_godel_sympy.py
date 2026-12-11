@@ -113,8 +113,18 @@ def evaluate() -> dict[str, object]:
     source=rho_kappa*(u_down*u_down.T)
     einstein_residual=(Einstein+Lambda*metric-source).applyfunc(sp.simplify)
     projected_curvature=projected_rest_scalar(metric,inv,gamma,coords,u_up,u_down,D)
+    shear_sq=sp.S.Zero
     gr_rhs=sp.simplify(2*(rho_kappa+Lambda-sp.Rational(1,3)*expansion**2
-                        -omega_sq))  # shear=0
+                        +shear_sq-omega_sq))
+    eps=sp.Rational(1,7)
+    mutation_checks={
+        "expansion":sp.simplify(projected_curvature-2*(rho_kappa+Lambda
+            -(expansion+eps)**2/3+shear_sq-omega_sq))!=0,
+        "shear":sp.simplify(projected_curvature-2*(rho_kappa+Lambda
+            -expansion**2/3+shear_sq+eps-omega_sq))!=0,
+        "vorticity":sp.simplify(projected_curvature-2*(rho_kappa+Lambda
+            -expansion**2/3+shear_sq-(omega_sq+eps)))!=0
+    }
     checked={
         "signature_det_negative": sp.simplify(metric.det()) == -E**2/2,
         "dust_unit_timelike": sp.simplify((u_up.T*metric*u_up)[0])==-1,
@@ -124,7 +134,8 @@ def evaluate() -> dict[str, object]:
         "acceleration_zero":zero_matrix(acceleration),
         "rotation_nonzero_and_normalized":sp.simplify(omega_sq-m*m/2)==0,
         "projected_curvature_zero":projected_curvature==0,
-        "gauss_scalar_identity":sp.simplify(projected_curvature-gr_rhs)==0
+        "gauss_scalar_identity":sp.simplify(projected_curvature-gr_rhs)==0,
+        "gauss_mutation_sensitivity":all(mutation_checks.values())
     }
     if not all(checked.values()):
         raise AssertionError("Symbolic Gödel check failed: "+repr(checked))
