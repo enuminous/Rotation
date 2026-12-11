@@ -10,7 +10,11 @@
 
 This repository gathers **positive evidence, rigorous mathematical identities, model-specific observational constraints, counterexamples, open mathematical obligations, and EFMW conjectures** in one inspectable place. The word *universal* is the research question, **not an established empirical conclusion**.
 
-## v0.2.0 release-candidate review\n\nThe release candidate incorporates the SB-ROT-001 audit record, provenance corrections, source-type validation, browser hardening, and independent projected-curvature calculations. See [the remediation register](docs/SB-ROT-001_REMEDIATION.md) and [the manuscript notation corrigendum](research/ROT-004_011_MANUSCRIPT_CORRIGENDUM.md). The release remains a candidate pending a clean CI run and closure of all P0/P1 gates.\n\n## Start here
+## v0.2.0 release-candidate review
+
+The release candidate incorporates the SB-ROT-001 audit record, provenance corrections, source-type validation, browser hardening, and independent projected-curvature calculations. See [the remediation register](docs/SB-ROT-001_REMEDIATION.md) and [the manuscript notation corrigendum](research/ROT-004_011_MANUSCRIPT_CORRIGENDUM.md). The release remains a candidate pending a clean CI run and closure of all P0/P1 gates.
+
+## Start here
 
 1. [Evidence register](data/evidence.json) and [source bibliography](data/sources.json) — machine-readable, with honest evidence classes.
 2. [What counts as rotation?](docs/WHAT_ROTATION_MEANS.md) — five inequivalent senses of the word.
