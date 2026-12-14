@@ -1,5 +1,8 @@
 # Rotation — a cross-field evidence atlas
 
+[Complete research network](https://github.com/enuminous/Observatory/blob/main/RESEARCH_NETWORK.md) · [Observe Unity Observatory](https://enuminous.github.io/Observatory/)
+
+
 [EFMW research directory](https://github.com/enuminous/EFMW/blob/main/REPOSITORY_NAVIGATION.md#fundamental-physics-cosmology-and-quantum-geometry) · [Papers and research evidence](https://github.com/enuminous/papers/blob/main/README.md)
 
 
