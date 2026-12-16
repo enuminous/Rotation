@@ -18,7 +18,7 @@ The original PR head had a successful GitHub Actions run (run 48836051470). Addi
 - regression tests cover those cases and unknown source types;
 - README wording now distinguishes the author's direct projected-curvature calculations from the auditor's separately attributed independent calculations.
 
-The new review commits are on the PR branch. Their exact latest CI result must be checked before merge.
+The review commits are on the PR branch. The final review head `def4620ee75523cca36cfce6c95749ab16fb0a4f` passed GitHub Actions run `49686516473` (all four jobs succeeded).
 
 ## 2. Review findings
 
@@ -139,7 +139,7 @@ Review commits:
 | Gate | Status | Required action |
 |---|---|---|
 | Original PR CI | PASS | Run 48836051470 passed on original head |
-| CI on review commits | PENDING | Confirm latest branch-head workflow is fully green |
+| CI on review commits | PASS | Run 49686516473 passed on final review head `def4620ee75523cca36cfce6c95749ab16fb0a4f` |
 | External SB-ROT-001 re-review | NOT CONFIRMED | Obtain auditor response; do not imply approval |
 | Live GitHub Pages/browser review | NOT COMPLETED | Inspect deployed page, links, keyboard behavior, and CSV downloads in a real browser |
 | Bibliographic metadata | PARTIAL | Verify remaining publisher/Crossref fields and authors |
