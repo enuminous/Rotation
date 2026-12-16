@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "compiled": "2026-11-17",
+  "compiled": "2026-12-10",
   "description": "Selected primary observational and original-source documents; links verified during preparation; not an exhaustive bibliography.",
   "sources": [
     {
@@ -190,7 +190,13 @@
       "title": "Simulating rotating Newtonian universes",
       "year": "2025",
       "url": "https://link.springer.com/article/10.1140/epjs/s11734-025-01520-3",
-      "type": "theoretical_model"
+      "type": "theoretical_model",
+      "authors": [
+        "Balázs Pál",
+        "Tze Goh",
+        "Gábor Rácz",
+        "István Szapudi"
+      ]
     },
     {
       "id": "GR-COV-2022",
@@ -211,7 +217,7 @@
       "title": "Monolithic ROT-004 covariant GR bridge and Gödel exact-metric control",
       "year": "2026",
       "url": "https://github.com/enuminous/Rotation/blob/main/research/ROT-004_COVARIANT_BRIDGE.md",
-      "type": "independent_source_level_research"
+      "type": "internal_reproducible_computation"
     },
     {
       "id": "KO-JETP-1991",
@@ -232,56 +238,69 @@
       "title": "Monolithic ROT-005 reproducible exact rotating/expanding Einstein metric and effective source check",
       "year": "2026",
       "url": "https://github.com/enuminous/Rotation/blob/main/research/ROT-005_KOROTKII_OBUKHOV_BRIDGE.md",
-      "type": "independent_source_level_research"
+      "type": "internal_reproducible_computation"
     },
     {
       "id": "ROT006-REPORT",
       "title": "Monolithic ROT-006 source-first matter audit and exact-metric spectral obstruction",
       "year": "2026",
       "url": "https://github.com/enuminous/Rotation/blob/main/research/ROT-006_SOURCE_FIRST_MATTER_AUDIT.md",
-      "type": "independent_source_level_research"
+      "type": "internal_reproducible_computation"
     },
     {
       "id": "FARAONI-SCALAR-FROBENIUS-2023",
       "title": "More on the first-order thermodynamics of scalar-tensor and Horndeski gravity; zero-vorticity scalar congruence",
       "year": "2023",
       "url": "https://doi.org/10.1140/epjc/s10052-023-11712-7",
-      "type": "peer_reviewed_theoretical_review"
+      "type": "peer_reviewed_theoretical_review",
+      "authors": [
+        "Valerio Faraoni",
+        "Julien Houle"
+      ]
     },
     {
       "id": "KESSENCE-SOURCE-2025",
       "title": "K-Essence Sources of Kerr-Schild Spacetimes, Universe (2025)",
       "year": "2025",
       "url": "https://www.mdpi.com/2218-1997/11/3/100",
-      "type": "peer_reviewed_theoretical_source"
+      "type": "peer_reviewed_theoretical_source",
+      "authors": [
+        "Bence Juhász",
+        "László Árpád Gergely"
+      ]
     },
     {
       "id": "ROT007-REPORT",
       "title": "Monolithic ROT-007 exact Einstein–scalar–Maxwell trace obstruction for the frozen homogeneous source ansatz",
       "year": "2026",
       "url": "https://github.com/enuminous/Rotation/blob/main/research/ROT-007_EINSTEIN_SCALAR_MAXWELL_AUDIT.md",
-      "type": "independent_source_level_research"
+      "type": "internal_reproducible_computation"
     },
     {
       "id": "SCALAR-EM-2022",
-      "title": "Einstein–Maxwell gravity with a minimally coupled massless scalar field: field equations and stress tensor",
+      "title": "Black Hole and Wormhole Solutions in Einstein–Maxwell Scalar Theory",
       "year": "2022",
       "url": "https://www.mdpi.com/2218-1997/8/3/151",
-      "type": "peer_reviewed_theoretical_source"
+      "type": "peer_reviewed_theoretical_source",
+      "authors": [
+        "Júlio C. Fabris",
+        "Tales Augusto Oliveira Gomes",
+        "Denis Campos Rodrigues"
+      ]
     },
     {
       "id": "ROT008-REPORT",
       "title": "Monolithic ROT-008 recursive exact Einstein trace / scalar wave no-go (two branches; six proof nodes)",
       "year": "2026",
       "url": "https://github.com/enuminous/Rotation/blob/main/research/ROT-008_RECURSIVE_TERMINAL_REPORT.md",
-      "type": "independent_source_level_research"
+      "type": "internal_reproducible_computation"
     },
     {
       "id": "ROT009-REPORT",
       "title": "Monolithic ROT-009 source-first logarithmic scalar–Maxwell full-tensor audit with exact spatial Einstein no-go",
       "year": "2026",
       "url": "https://github.com/enuminous/Rotation/blob/main/research/ROT-009_FULL_TENSOR_AUDIT.md",
-      "type": "independent_source_level_research"
+      "type": "internal_reproducible_computation"
     },
     {
       "id": "RAINICH-BERGQVIST-2002",
@@ -295,7 +314,7 @@
       "title": "Monolithic ROT-010 exact unrestricted Maxwell 2-form Rainich no-go with six-component and null-field controls",
       "year": "2026",
       "url": "https://github.com/enuminous/Rotation/blob/main/research/ROT-010_RAINICH_ALGEBRAIC_AUDIT.md",
-      "type": "independent_source_level_research"
+      "type": "internal_reproducible_computation"
     },
     {
       "id": "MAEDA-MARTINEZ-2020",
@@ -309,7 +328,7 @@
       "title": "Monolithic ROT-011 exact strong energy condition exclusion of canonical Einstein-Proca Maxwell massless scalar source class",
       "year": "2026",
       "url": "https://github.com/enuminous/Rotation/blob/main/research/ROT-011_EINSTEIN_PROCA_SEC_AUDIT.md",
-      "type": "independent_source_level_research"
+      "type": "internal_reproducible_computation"
     }
   ]
 }

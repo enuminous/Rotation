@@ -9,7 +9,7 @@
       number: "01",
       equation: "v = (-ωy, ωx, 0),     ∇ × v = (0, 0, 2ω)",
       description: "A prescribed rigid-body velocity field. Angular speed and vorticity differ by a factor of two. The circle, arrows and circulation are local kinematics—not universal cosmic rotation.",
-      source: "docs/WHAT_ROTATION_MEANS.md",
+      source: "https://github.com/enuminous/Rotation/blob/main/docs/WHAT_ROTATION_MEANS.md",
       controls: [
         {key:"omega", label:"Angular speed ω", min:-2.5,max:2.5,step:0.05,value:0.8,unit:" rad/s"},
         {key:"radius",label:"Circulation radius",min:0.35,max:2.1,step:0.05,value:1.3,unit:""}
@@ -20,7 +20,7 @@
       number: "02",
       equation: "ψ(r, φ, t) = f(r) exp[i(nφ + Ωt)]",
       description: "Hue encodes a complex U(1) scalar phase with integer winding n around a nodal core. A uniform time-phase rotation is not spatial vorticity; a physical superfluid requires an actual equation, current and units.",
-      source: "docs/SCALAR_FIELDS.md",
+      source: "https://github.com/enuminous/Rotation/blob/main/docs/SCALAR_FIELDS.md",
       controls: [
         {key:"winding",label:"Winding number n",min:-4,max:4,step:1,value:2,unit:""},
         {key:"phaseRate",label:"Time-phase rate Ω",min:-3,max:3,step:0.05,value:0.6,unit:" rad/s"},
@@ -32,7 +32,7 @@
       number: "03",
       equation: "φ(x, y) = αx² + βy² + c,      ∇ × ∇φ = 0",
       description: "This deliberately nonrotating counterexample matters. A smooth single-valued real scalar has a gradient, but the curl of that gradient is zero. Rotationally shaped level sets are not a nonzero intrinsic vorticity.",
-      source: "docs/SCALAR_FIELDS.md",
+      source: "https://github.com/enuminous/Rotation/blob/main/docs/SCALAR_FIELDS.md",
       controls: [
         {key:"alpha",label:"X curvature α",min:-2,max:2,step:0.1,value:1.2,unit:""},
         {key:"beta",label:"Y curvature β",min:-2,max:2,step:0.1,value:0.6,unit:""},
@@ -44,7 +44,7 @@
       number: "04",
       equation: "R(θ) = cos(θ/2) − B sin(θ/2),     v′ = R v R̃",
       description: "The upper dial represents the spatial-vector SO(3) action; the lower dial shows the half-angle rotor in Spin(3). A 2π turn changes the rotor sign but leaves the vector rotation unchanged. This is standard geometry—not a universal physical angular velocity.",
-      source: "docs/CLIFFORDS.md",
+      source: "https://github.com/enuminous/Rotation/blob/main/docs/CLIFFORDS.md",
       controls: [
         {key:"theta0",label:"Initial angle θ₀",min:0,max:12.56637,step:0.05,value:0,unit:" rad"},
         {key:"rate",label:"Angle rate",min:-2,max:2,step:0.05,value:0.8,unit:" rad/s"}
@@ -55,7 +55,7 @@
       number: "05",
       equation: "u = (sx − ωy, ωx − sy),   div u = 0,   curl u = 2ω",
       description: "Lagrangian tracers evolve under an explicitly specified planar linear flow. Antisymmetric rotation is independent of symmetric, trace-free strain. Numerical stepping illustrates the model; this is not Navier–Stokes evolution or a proof of regularity.",
-      source: "docs/BSAR_BRIDGE.md",
+      source: "https://github.com/enuminous/Rotation/blob/main/docs/BSAR_BRIDGE.md",
       controls: [
         {key:"omega",label:"Local angular speed ω",min:-2,max:2,step:0.05,value:0.9,unit:""},
         {key:"strain",label:"Strain magnitude s",min:-1.5,max:1.5,step:0.05,value:0.25,unit:""},
@@ -67,7 +67,7 @@
       number: "06",
       equation: "H²(a) = A + (ω² − k)/a²,    k_eff = k − ω²",
       description: "ME-056 is a proposed scalar relation, not a derived rotating Einstein metric. Two distinct (k, ω) pairs with equal k−ω² trace the exact same expansion curve. This visualizes nonidentifiability; it is not a fit to the observed universe.",
-      source: "docs/COSMOLOGY.md",
+      source: "https://github.com/enuminous/Rotation/blob/main/docs/COSMOLOGY.md",
       controls: [
         {key:"omega",label:"Model rotation ω",min:-2,max:2,step:0.05,value:0.75,unit:""},
         {key:"k",label:"Curvature parameter k",min:-2,max:2,step:0.05,value:0.8,unit:""},
@@ -207,9 +207,11 @@
     for(const c of centers)circle(c[0],c[1],r,"#62788d",2);
     const v=centers[0],spin=centers[1];
     arrow(v,[v[0]+r*Math.cos(theta),v[1]-r*Math.sin(theta)],colors.aqua,4.5,14);
-    arrow(spin,[spin[0]+r*Math.cos(theta/2),spin[1]+r*Math.sin(theta/2)],colors.gold,4.5,14);
+    arrow(spin,[spin[0]+r*Math.cos(theta/2),spin[1]-r*Math.sin(theta/2)],colors.gold,4.5,14);
     text("SO(3) VECTOR",v[0],122,colors.aqua,18,"center","700");
     text("Spin(3) ROTOR",spin[0],122,colors.gold,18,"center","700");
+    text("+x",spin[0]+r+10,spin[1]+4,colors.muted,12);
+    text("+y",spin[0]+8,spin[1]-r-10,colors.muted,12);
     text("θ",v[0],505,colors.light,19,"center");
     text("θ/2",spin[0],505,colors.light,19,"center");
     text("R = "+fmt(Math.cos(theta/2),4)+" − B("+fmt(Math.sin(theta/2),4)+")",W/2,H-34,"#e6d3b0",17,"center");
@@ -417,7 +419,7 @@
     const s=String(value);return /[",\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;
   }
   function exportCSV(){
-    const mode=state.mode,q=p[mode],rows=[["model","x_or_a_or_theta","y_or_phase","value_1","value_2","interpretation"]];
+    const mode=state.mode,q=p[mode],rows=[["model","x_or_a_or_theta","y_or_phase","value_1","value_2","interpretation","core_scale","radial_amplitude"]];
     if(mode==="cosmic"){
       const altOmega=Math.sqrt(q.omega*q.omega+1),altK=q.k+1;
       for(let i=0;i<=150;i++){
@@ -439,9 +441,9 @@
         const x=i/10,y=j/10;rows.push(["real_scalar",x,y,q.alpha*x*x+q.beta*y*y+q.offset,0,"phi(x,y); curl grad phi = 0"]);}
     }else{
       for(let i=0;i<=180;i++){const a=TWO_PI*i/180,phase=q.winding*a+q.phaseRate*state.t;
-        rows.push(["complex_scalar",a,phase,Math.cos(phase),Math.sin(phase),"phase along nonzero loop; not cosmic observation"]);}
+        rows.push(["complex_scalar",a,phase,Math.cos(phase),Math.sin(phase),"phase along nonzero loop; not cosmic observation",q.core,Math.tanh(1/q.core)]);}
     }
-    const csv=rows.map(row=>row.map(csvValue).join(",")).join("\r\n")+"\r\n";
+    const csv=rows.map(row=>{const complete=[...row];while(complete.length<8)complete.push("");return complete.map(csvValue).join(",")}).join("\r\n")+"\r\n";
     const blob=new Blob([csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");
     a.href=url;a.download="rotation-lab-"+mode+"-toy.csv";document.body.append(a);a.click();a.remove();
     setTimeout(()=>URL.revokeObjectURL(url),1000);
@@ -471,10 +473,10 @@
       for(const srcId of c.source_ids){
         const src=state.sources.get(srcId);
         if(!src)continue;
-        const link=document.createElement("a");link.href=src.url;link.rel="noopener noreferrer";
+        const link=document.createElement("a");const safeUrl=(()=>{try{const u=new URL(src.url,window.location.href);return u.protocol==="https:"?u.href:null;}catch(_){return null;}})();if(!safeUrl)continue;link.href=safeUrl;link.rel="noopener noreferrer";
         link.target="_blank";link.textContent=srcId;link.title=src.title;sources.append(link);
       }
-      card.append(tag,title,id,desc,limit,sources);root.append(card);
+      const relevance=document.createElement("p");relevance.className="tiny";relevance.textContent="Global-rotation relevance: "+(c.relevance_to_global_rotation||"not specified");card.append(tag,title,id,desc,limit,relevance,sources);root.append(card);
     }
   }
   async function loadEvidence(){
@@ -510,7 +512,7 @@
   for(const id of ["search","status-filter","domain-filter"])
     $(id).addEventListener("input",renderEvidence);
   window.addEventListener("keydown",ev=>{
-    if(["INPUT","SELECT","TEXTAREA"].includes(document.activeElement.tagName)||ev.altKey||ev.metaKey||ev.ctrlKey)return;
+    if(["INPUT","SELECT","TEXTAREA"].includes(document.activeElement?.tagName)||ev.altKey||ev.metaKey||ev.ctrlKey)return;
     if(ev.code==="Space"){ev.preventDefault();togglePlay();}
     else if(ev.key==="r"||ev.key==="R")reset();
     else if(/^[1-6]$/.test(ev.key))switchMode(order[Number(ev.key)-1]);

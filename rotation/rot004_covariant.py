@@ -14,10 +14,17 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from fractions import Fraction as F
+import math
 import json
 from typing import TypeAlias
 
 Number: TypeAlias = int | float | F
+
+
+def _validate_finite(*values: Number) -> None:
+    for value in values:
+        if isinstance(value, float) and not math.isfinite(value):
+            raise ValueError("numeric inputs must be finite")
 
 
 @dataclass(frozen=True)
@@ -30,6 +37,7 @@ class GRKinematics:
 
     def h_squared(self) -> Number:
         """3H^2 = kappa*rho + Lambda + sigma^2 - omega^2 - R_rest/2."""
+        _validate_finite(self.kappa_rho, self.lam, self.shear_sq, self.vorticity_sq, self.projected_rest_curvature)
         if self.shear_sq < 0 or self.vorticity_sq < 0:
             raise ValueError("Squared shear and vorticity cannot be negative")
         return F(1, 3) * (self.kappa_rho + self.lam + self.shear_sq
@@ -46,6 +54,7 @@ class ME056:
 
     def h_squared(self) -> Number:
         """Stipulated ME-056, requiring positive a and an externally defined omega."""
+        _validate_finite(self.kappa_rho, self.lam, self.curvature_k, self.a, self.omega_scalar)
         if self.a <= 0:
             raise ValueError("Scale factor must be positive")
         return (F(1, 3) * (self.kappa_rho + self.lam)
@@ -60,6 +69,7 @@ def bridge_residual(gr: GRKinematics, me: ME056) -> Number:
     It does not ensure the existence of a metric satisfying Einstein's
     equations or the associated differential constraints.
     """
+    _validate_finite(gr.kappa_rho, gr.lam, gr.shear_sq, gr.vorticity_sq, gr.projected_rest_curvature, me.kappa_rho, me.lam, me.curvature_k, me.a, me.omega_scalar)
     if gr.kappa_rho != me.kappa_rho or gr.lam != me.lam:
         raise ValueError("The matter density and Lambda must be compared on the same footing")
     a2 = me.a**2
@@ -76,6 +86,7 @@ def shear_needed_for_match(
     rest_curvature: Number, curvature_k: Number
 ) -> Number:
     """Required sigma^2 if both scalar equations agree; not a proof it is realized."""
+    _validate_finite(omega_scalar, a, physical_vorticity_sq, rest_curvature, curvature_k)
     if a <= 0 or physical_vorticity_sq < 0:
         raise ValueError("Invalid a or physical vorticity squared")
     return (3*omega_scalar**2/a**2 + physical_vorticity_sq
@@ -93,6 +104,7 @@ def raychaudhuri_theta_dot(
                 - (kappa*rho+3*kappa*p)/2 + Lambda + nabla_a A^a
     This is a separate propagation equation; it is not ME-056.
     """
+    _validate_finite(theta, shear_sq, vorticity_sq, kappa_rho, kappa_p, lam, acceleration_divergence_4d)
     if shear_sq < 0 or vorticity_sq < 0:
         raise ValueError("Squared kinematic magnitudes must be nonnegative")
     return (-theta**2/3 - 2*shear_sq + 2*vorticity_sq
@@ -109,6 +121,7 @@ def godel_kinematic_control(m_sq: Number = F(2)) -> dict[str, object]:
     Omega_scalar^2 = physical vorticity^2 exposes why the naive
     universal positive-additive interpretation cannot simply be asserted.
     """
+    _validate_finite(m_sq)
     if m_sq <= 0:
         raise ValueError("Gödel m^2 must be positive")
     omega_sq = m_sq/2

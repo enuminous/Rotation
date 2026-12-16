@@ -16,23 +16,33 @@ from typing import Sequence
 TAU = math.tau
 
 
+def _finite(*values: float) -> None:
+    """Reject NaN and infinities before applying ordered-domain checks."""
+    if not all(math.isfinite(float(value)) for value in values):
+        raise ValueError("numeric inputs must be finite")
+
+
 def rigid_velocity(x: float, y: float, omega: float) -> tuple[float, float, float]:
     """Rigid rotation about +z, u=(-omega*y, omega*x, 0)."""
+    _finite(x, y, omega)
     return (-omega * y, omega * x, 0.0)
 
 
 def rigid_curl(omega: float) -> tuple[float, float, float]:
     """Analytic curl of rigid_velocity (not a numerical PDE result)."""
+    _finite(omega)
     return (0.0, 0.0, 2.0 * omega)
 
 
 def rigid_divergence(omega: float) -> float:
     """Analytic divergence of the rigid field."""
+    _finite(omega)
     return 0.0
 
 
 def rigid_circulation(omega: float, radius: float) -> float:
     """Line integral on positively oriented x-y circle; requires radius>0."""
+    _finite(omega, radius)
     if radius <= 0:
         raise ValueError("radius must be positive")
     return 2.0 * math.pi * omega * radius**2
@@ -40,6 +50,7 @@ def rigid_circulation(omega: float, radius: float) -> float:
 
 def rigid_vorticity_flux(omega: float, radius: float) -> float:
     """Curl flux through the same disk; equals circulation by Stokes."""
+    _finite(omega, radius)
     if radius <= 0:
         raise ValueError("radius must be positive")
     return rigid_curl(omega)[2] * math.pi * radius**2
@@ -49,6 +60,7 @@ def rotate_about_z(vector: Sequence[float], theta: float) -> tuple[float, float,
     """A standard fixed-axis active SO(3) rotation."""
     if len(vector) != 3:
         raise ValueError("3 components required")
+    _finite(*vector, theta)
     x, y, z = vector
     c, s = math.cos(theta), math.sin(theta)
     return (c*x - s*y, s*x + c*y, z)
@@ -70,8 +82,10 @@ def phase_winding(winding: int, samples: int = 512) -> int:
     A nonzero winding profile can be extended through the origin only by
     letting the amplitude vanish at the vortex core.
     """
-    if not isinstance(winding, int):
+    if isinstance(winding, bool) or not isinstance(winding, int):
         raise TypeError("winding must be an integer")
+    if isinstance(samples, bool) or not isinstance(samples, int):
+        raise TypeError("samples must be an integer")
     if samples < 8 or samples <= 2 * abs(winding):
         raise ValueError("sampling insufficient for phase unwrapping")
     field = [cmath.exp(1j*TAU*winding*j/samples) for j in range(samples)]
@@ -88,6 +102,7 @@ def phase_winding(winding: int, samples: int = 512) -> int:
 
 def real_scalar_quadratic_gradient(x: float, y: float, z: float) -> tuple[float, float, float]:
     """Gradient of phi=x^2+y^2+z^2, a smooth single-valued real scalar."""
+    _finite(x, y, z)
     return (2*x, 2*y, 2*z)
 
 
@@ -100,6 +115,7 @@ def gauge_covariant_phase_gradient(
     grad_theta: Sequence[float], potential: Sequence[float], charge: float
 ) -> tuple[float, ...]:
     """Conventional toy U(1) combination grad(theta)-q*A (one sign convention)."""
+    _finite(charge, *grad_theta, *potential)
     if len(grad_theta) != len(potential):
         raise ValueError("mismatched vector dimensions")
     return tuple(g-charge*a for g,a in zip(grad_theta,potential))
@@ -110,8 +126,9 @@ def expansion_rate_squared(base: float, curvature: float, scale: float, omega: f
 
     This is NOT a derivation of an Einstein spacetime or a fit to cosmology.
     """
-    if scale <= 0:
+    if not math.isfinite(scale) or scale <= 0:
         raise ValueError("the scale factor must be strictly positive")
+    _finite(base, curvature, omega)
     return base + (omega*omega-curvature)/(scale*scale)
 
 
