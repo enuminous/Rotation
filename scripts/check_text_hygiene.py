@@ -25,6 +25,7 @@ def find_hygiene_failures(root: Path = ROOT) -> list[str]:
             elif byte == 0x0D and (offset + 1 == len(data) or data[offset + 1] != 0x0A):
                 failures.append(f"{path.relative_to(root)}:{offset}: bare carriage-return byte")
             line_start = byte in (0x0A, 0x0D)
+    return failures
 
 
 def main() -> int:
