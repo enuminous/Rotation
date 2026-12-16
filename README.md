@@ -12,7 +12,7 @@ This repository gathers **positive evidence, rigorous mathematical identities, m
 
 ## v0.2.0 release-candidate review
 
-The release candidate incorporates the SB-ROT-001 audit record, provenance corrections, source-type validation, browser hardening, and independent projected-curvature calculations. See [the remediation register](docs/SB-ROT-001_REMEDIATION.md) and [the manuscript notation corrigendum](research/ROT-004_011_MANUSCRIPT_CORRIGENDUM.md). The release remains a candidate pending a clean CI run and closure of all P0/P1 gates.
+The release candidate incorporates the SB-ROT-001 audit record, provenance corrections, source-type validation, browser hardening, and direct projected-curvature calculations (author-computed; external SB-ROT-001 results remain separately attributed). See [the remediation register](docs/SB-ROT-001_REMEDIATION.md) and [the manuscript notation corrigendum](research/ROT-004_011_MANUSCRIPT_CORRIGENDUM.md). The release remains a candidate pending a clean CI run and closure of all P0/P1 gates.
 
 ## Start here
 
