@@ -91,6 +91,26 @@ class TestRotationToyMath(unittest.TestCase):
             with self.assertRaises(ValueError):
                 lab.expansion_rate_squared(1.0,1.0,a,1.0)
 
+    def test_expansion_rate_extreme_finite_scales(self):
+        from fractions import Fraction
+        cases = [
+            (1.0, 0.0, 1e-200, 0.0),
+            (1.0, 0.0, 1e200, 0.0),
+            (1.3, 0.0, 1e-200, 1e-200),
+            (1.3, 0.0, 1e200, 1e200),
+            (1.0, 1.0, 1e200, 1e200),
+            (1.0, 0.5, 2.0, 1.0),
+            (1.3, 0.2, 3.0, 0.7),
+        ]
+        for base, curvature, scale, omega in cases:
+            exact = float(Fraction(base)
+                          + (Fraction(omega) ** 2 - Fraction(curvature))
+                          / (Fraction(scale) ** 2))
+            value = lab.expansion_rate_squared(base, curvature, scale, omega)
+            self.assertAlmostEqual(value, exact, delta=1e-12 * max(1.0, abs(exact)))
+        self.assertTrue(math.isinf(
+            lab.expansion_rate_squared(1.0, 0.0, 1e-200, 1e200)))
+
     def test_report_explicit_toy_label(self):
         r=lab.report()
         self.assertEqual(r["classification"],"ANALYTIC_TOY_NOT_EMPIRICAL_COSMIC_EVIDENCE")

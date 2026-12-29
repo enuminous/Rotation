@@ -10,6 +10,7 @@ import argparse
 import cmath
 import json
 import math
+from fractions import Fraction
 from typing import Sequence
 
 
@@ -129,7 +130,12 @@ def expansion_rate_squared(base: float, curvature: float, scale: float, omega: f
     if not math.isfinite(scale) or scale <= 0:
         raise ValueError("the scale factor must be strictly positive")
     _finite(base, curvature, omega)
-    return base + (omega*omega-curvature)/(scale*scale)
+    exact = (Fraction(base)
+             + (Fraction(omega) ** 2 - Fraction(curvature)) / (Fraction(scale) ** 2))
+    try:
+        return float(exact)
+    except OverflowError:
+        return math.inf if exact > 0 else -math.inf
 
 
 def scalar_curvature_degeneracy(
